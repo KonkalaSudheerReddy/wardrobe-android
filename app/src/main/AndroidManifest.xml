@@ -1,0 +1,33 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <queries>
+        <package android:name="com.openai.chatgpt" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+    <application android:label="Wardrobe" android:icon="@drawable/wardrobe_icon"
+        android:theme="@style/AppTheme" android:allowBackup="false">
+        <provider android:name="app.personalwardrobe.CaptureProvider"
+            android:authorities="app.personalwardrobe.capture" android:exported="false"
+            android:grantUriPermissions="true" />
+        <provider android:name="app.personalwardrobe.StylePhotoProvider"
+            android:authorities="app.personalwardrobe.stylingphotos" android:exported="false"
+            android:grantUriPermissions="true" />
+        <activity android:name="app.personalwardrobe.WardrobeActivity" android:exported="true"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter android:label="Suggestions from ChatGPT">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

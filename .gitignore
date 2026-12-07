@@ -1,0 +1,15 @@
+/.gradle/
+/.idea/
+/local.properties
+/app/build/
+/build/
+/preview/
+*.apk
+*.apks
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pass
+*.idsig
+/.wardrobe-signing-private/
